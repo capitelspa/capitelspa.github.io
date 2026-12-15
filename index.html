@@ -621,6 +621,39 @@
             opacity: 1;
         }
         
+        .contact-info {
+            margin-top: 1.5rem;
+            color: white;
+            opacity: 0.8;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            padding: 0;
+            list-style: none;
+        }
+        
+        .social-links li {
+            padding: 0.4rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 999px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.75;
+        }
+        
+        .social-links li small {
+            opacity: 0.7;
+            font-size: 0.75rem;
+            margin-left: 0.3rem;
+        }
+        
         /* FOOTER */
         footer {
             padding: 3rem 2rem;
@@ -1043,9 +1076,23 @@
                 <button type="submit" class="submit-btn">Enviar Consulta</button>
             </form>
             
-            <a href="/cdn-cgi/l/email-protection#8eeffcfffbe7faebedfae1ceedeffee7faebe2a0ede2" class="contact-email-link">
-                O escríbenos directamente a: <span class="__cf_email__" data-cfemail="8decfffcf8e4f9e8eef9e2cdeeecfde4f9e8e1a3eee1">[email&#160;protected]</span>
+            <a href="mailto:arquitecto@capitel.cl" class="contact-email-link">
+                O escríbenos directamente a: arquitecto@capitel.cl
             </a>
+            
+            <div class="contact-info">
+                Teléfono / WhatsApp: +56 9 XXXX XXXX<br>
+                La Serena, IV Región de Coquimbo, Chile
+            </div>
+            
+            <!-- Redes sociales: reemplazar cada <li> por <a href="URL"> cuando existan las cuentas -->
+            <ul class="social-links" aria-label="Redes sociales">
+                <li>LinkedIn<small>en proceso</small></li>
+                <li>Instagram<small>en proceso</small></li>
+                <li>TikTok<small>en proceso</small></li>
+                <li>YouTube<small>en proceso</small></li>
+                <li>Facebook<small>en proceso</small></li>
+            </ul>
         </div>
     </section>
 
@@ -1058,12 +1105,15 @@
             </div>
             
             <div class="footer-text">
-                © 2025 CAPITEL SPA. La Serena, Región de Coquimbo, Chile.
+                © <span id="year">2026</span> CAPITEL SPA. La Serena, IV Región de Coquimbo, Chile.
             </div>
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
+        // Año automático en footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
         // Smooth scroll para indicador
         document.querySelector('.scroll-indicator').addEventListener('click', () => {
             document.querySelector('.videos-section').scrollIntoView({ 
